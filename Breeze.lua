@@ -51,7 +51,7 @@ local entity = spawner.Create({
         },
         Movement = { Speed = 300, Delay = 3.4, Reversed = false },
         Rebounding = { Enabled = true, Type = "Ambush", Min = 2, Max = 2, Delay = 2.0 },
-        Damage = { Enabled = true, Range = 40, Amount = 100 },
+        Damage = { Enabled = true, Range = 40, Amount = 0.01 },
         Crucifixion = { Enabled = true, Range = 40, Resist = false, Break = false },
         Death = {
             Type = "Curious",
@@ -109,6 +109,135 @@ entity:SetCallback("OnSpawned", function()
 end)
 
 entity:SetCallback("OnDamagePlayer", function(newHealth)
+game.Workspace:FindFirstChild("Breeze"):Destroy()
+local Gui = Instance.new("ScreenGui")
+Gui.Parent = game.Players.LocalPlayer.PlayerGui
+Gui.IgnoreGuiInset = true
+local Sound1 = Instance.new("Sound")
+Sound1.Parent = Gui
+Sound1.SoundId = "rbxassetid://128865910652923"
+Sound1.Volume = 2
+local Sound2 = Instance.new("Sound")
+Sound2.Parent = Gui
+Sound2.SoundId = "rbxassetid://14145843513"
+Sound2.Volume = 0
+local Sound3 = Instance.new("Sound")
+Sound3.Parent = Gui
+Sound3.SoundId = "rbxassetid://110862501473869"
+Sound3.Volume = 5
+local Frame = Instance.new("Frame")
+Frame.Parent = Gui
+Frame.Size = UDim2.new(1,0,1,0)
+Frame.AnchorPoint = Vector2.new(0.5,0.5)
+Frame.Position = UDim2.new(0.5,0,0.5,0)
+Frame.BackgroundColor3 = Color3.new(0,0,0)
+Frame.BackgroundTransparency = 0
+local Face = Instance.new("ImageLabel")
+Face.Image = "rbxassetid://11217943484"
+Face.Parent = Frame
+Face.Size = UDim2.new(0.35,0,0.5,0)
+Face.BackgroundTransparency = 1
+Face.Position = UDim2.new(0.35,0,0.25,0)
+local StaticStart = Instance.new("ImageLabel")
+StaticStart.Image = "rbxassetid://7851707548"
+StaticStart.Parent = Frame
+StaticStart.Size = UDim2.new(1,0,1,0)
+StaticStart.BackgroundTransparency = 1
+StaticStart.ImageTransparency = 0.9
+StaticStart.Position = UDim2.new(0,0,0,0)
+local StaticEffect = Instance.new("ImageLabel")
+StaticEffect.Image = "rbxassetid://95109537895085"
+StaticEffect.Parent = Frame
+StaticEffect.Size = UDim2.new(0.01,0,0.2,0)
+StaticEffect.BackgroundTransparency = 1
+StaticEffect.ImageTransparency = 1
+StaticEffect.Position = UDim2.new(0.5,0,0.4,0)
+local Static = Instance.new("ImageLabel")
+Static.Image = "rbxassetid://184251462"
+Static.Parent = Frame
+Static.Size = UDim2.new(5,0,0.01,0)
+Static.BackgroundTransparency = 1
+Static.ImageTransparency = 1
+Static.Position = UDim2.new(0,0,0.5,0)
+Sound1:Play()
+Sound2:Play()
+wait(3)
+Sound3:Play()
+game:GetService("TweenService"):Create(Sound1,TweenInfo.new(0.5,Enum.EasingStyle.Quint,Enum.EasingDirection.InOut,0,false),{Volume= 0}):Play()
+game:GetService("TweenService"):Create(Sound2,TweenInfo.new(0.5,Enum.EasingStyle.Quint,Enum.EasingDirection.InOut,0,false),{Volume= 3.5}):Play()
+StaticEffect.ImageTransparency = 0
+StaticStart.ImageTransparency = 1
+Face.Visible = false
+game:GetService("TweenService"):Create(StaticEffect,TweenInfo.new(1,Enum.EasingStyle.Quint,Enum.EasingDirection.InOut,0,false),{Size= UDim2.new(14,0,14,0)}):Play()
+game:GetService("TweenService"):Create(StaticEffect,TweenInfo.new(1,Enum.EasingStyle.Quint,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-6.5,0,-6.5,0)}):Play()
+wait(0.6)
+game:GetService("TweenService"):Create(StaticEffect,TweenInfo.new(0.6,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{ImageTransparency = 1}):Play()
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.6,Enum.EasingStyle.Quint,Enum.EasingDirection.InOut,0,false),{ImageTransparency = 0}):Play()
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.6,Enum.EasingStyle.Quint,Enum.EasingDirection.InOut,0,false),{Size= UDim2.new(5,0,1,0)}):Play()
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0.5,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-0.05,0,0.4,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0.3,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-0.2,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-1,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-1,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-1,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-1,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-1,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0,0)}):Play()
+wait(0.1)
+game.Players.LocalPlayer.Character.Humanoid.Health = 0
+game.ReplicatedStorage.GameStats["Player_" .. game.Players.LocalPlayer.Name]["Total"].DeathCause.Value = "Breeze"
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-1,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-1,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-1,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-1,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.5,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{ImageTransparency = 1}):Play()
+game:GetService("TweenService"):Create(StaticEffect,TweenInfo.new(0.5,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{ImageTransparency = 1}):Play()
+game:GetService("TweenService"):Create(Frame,TweenInfo.new(0.5,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{BackgroundTransparency = 1}):Play()
+game:GetService("TweenService"):Create(Sound2,TweenInfo.new(0.5,Enum.EasingStyle.Quint,Enum.EasingDirection.InOut,0,false),{Volume= 0}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-1,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-1,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0,0)}):Play()
+wait(0.1)
+game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-1,0,0,0)}):Play()
+Gui:Destroy()
+wait(0.5)
 end)
 
 entity:SetCallback("OnDespawned", function()
