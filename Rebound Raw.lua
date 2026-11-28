@@ -86,7 +86,7 @@ local shouldCancel = false
 local seekConn = workspace.ChildAdded:Connect(function(child)
     if child.Name == "SeekMovingNewClone" then
         shouldCancel = true
-        local model = workspace:FindFirstChild("Rebound")
+        local model = workspace:FindFirstChild("Rebound", 5)
         if model then model:Destroy() end
     end
 end)
@@ -94,7 +94,7 @@ end)
 local roomConn = currentRooms.ChildAdded:Connect(function(child)
     if child.Name == "50" then
         shouldCancel = true
-        local model = workspace:FindFirstChild("Rebound")
+        local model = workspace:FindFirstChild("Rebound", 5)
         if model then model:Destroy() end
     end
 end)
