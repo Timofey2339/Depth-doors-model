@@ -109,7 +109,7 @@ entity:SetCallback("OnSpawned", function()
 end)
 
 entity:SetCallback("OnDamagePlayer", function(newHealth)
-game.Workspace:FindFirstChild("Breeze"):Destroy()
+game.Workspace:FindFirstChild("Breeze").RushNew.BreezePlaySound.Volume = 0
 local Gui = Instance.new("ScreenGui")
 Gui.Parent = game.Players.LocalPlayer.PlayerGui
 Gui.IgnoreGuiInset = true
@@ -206,6 +206,7 @@ game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle
 wait(0.1)
 game.Players.LocalPlayer.Character.Humanoid.Health -= 110
 game.ReplicatedStorage.GameStats["Player_" .. game.Players.LocalPlayer.Name]["Total"].DeathCause.Value = "Breeze"
+game.Workspace:FindFirstChild("Breeze").RushNew.BreezePlaySound.Volume = 5
 game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-1,0,0,0)}):Play()
 wait(0.1)
 game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0,0)}):Play()
