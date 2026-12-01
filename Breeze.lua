@@ -204,7 +204,7 @@ game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle
 wait(0.1)
 game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0,0)}):Play()
 wait(0.1)
-game.Players.LocalPlayer.Character.Humanoid.Health = 0
+game.Players.LocalPlayer.Character.Humanoid.Health -= 110
 game.ReplicatedStorage.GameStats["Player_" .. game.Players.LocalPlayer.Name]["Total"].DeathCause.Value = "Breeze"
 game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-1,0,0,0)}):Play()
 wait(0.1)
