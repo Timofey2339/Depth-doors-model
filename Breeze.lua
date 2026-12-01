@@ -110,6 +110,7 @@ end)
 
 entity:SetCallback("OnDamagePlayer", function(newHealth)
 game.Workspace:FindFirstChild("Breeze").RushNew.BreezePlaySound.Volume = 0
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame -= Vector3.new(0, 1000, 0)
 local Gui = Instance.new("ScreenGui")
 Gui.Parent = game.Players.LocalPlayer.PlayerGui
 Gui.IgnoreGuiInset = true
@@ -161,7 +162,9 @@ Static.ImageTransparency = 1
 Static.Position = UDim2.new(0,0,0.5,0)
 Sound1:Play()
 Sound2:Play()
-wait(3)
+wait(0.1)
+game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = true
+wait(2.9)
 Sound3:Play()
 game:GetService("TweenService"):Create(Sound1,TweenInfo.new(0.5,Enum.EasingStyle.Quint,Enum.EasingDirection.InOut,0,false),{Volume= 0}):Play()
 game:GetService("TweenService"):Create(Sound2,TweenInfo.new(0.5,Enum.EasingStyle.Quint,Enum.EasingDirection.InOut,0,false),{Volume= 3.5}):Play()
@@ -202,8 +205,10 @@ game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle
 wait(0.1)
 game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(-1,0,0,0)}):Play()
 wait(0.1)
+game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = false
 game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0,0)}):Play()
 wait(0.1)
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame += Vector3.new(0, 1000, 0)
 game.Players.LocalPlayer.Character.Humanoid.Health -= 110
 game.ReplicatedStorage.GameStats["Player_" .. game.Players.LocalPlayer.Name]["Total"].DeathCause.Value = "Breeze"
 game.Workspace:FindFirstChild("Breeze").RushNew.BreezePlaySound.Volume = 5
