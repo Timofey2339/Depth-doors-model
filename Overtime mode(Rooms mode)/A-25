@@ -1,0 +1,147 @@
+local workspace = game:GetService("Workspace")
+local replicatedStorage = game:GetService("ReplicatedStorage")
+local currentRooms = workspace:WaitForChild("CurrentRooms")
+
+if workspace:FindFirstChild("SeekMovingNewClone") or currentRooms:FindFirstChild("50") then
+    return
+end
+
+local shouldCancel = false
+
+local seekConn = workspace.ChildAdded:Connect(function(child)
+    if child.Name == "SeekMovingNewClone" then
+        shouldCancel = true
+        local model = workspace:FindFirstChild("A-25", 5)
+        if model then model:Destroy() end
+    end
+end)
+
+local roomConn = currentRooms.ChildAdded:Connect(function(child)
+    if child.Name == "50" then
+        shouldCancel = true
+        local model = workspace:FindFirstChild("A-25", 5)
+        if model then model:Destroy() end
+    end
+end)
+
+local spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Entity%20Spawner/V2/Source.lua"))()	
+local entity = spawner.Create({
+        Entity = {
+            Name = "A-25",
+            Asset = "rbxassetid://108502272829350",
+            HeightOffset = 0
+        },
+        Lights = {
+            Flicker = { Enabled = false, Duration = 0},
+            Shatter = false, Repair = false
+        },
+        Earthquake = { Enabled = false },
+        CameraShake = { Enabled = true, Range = 125, Values = {2, 6, 4, 1} },
+        Movement = { Speed = 125, Delay = 4.5, Reversed = false },
+        Rebounding = { Enabled = false, Type = "Blitz", Min = 1, Max = 1, Delay = 0.2 },
+        Damage = { Enabled = true, Range = 45, Amount = 195 },
+        Crucifixion = { Enabled = true, Range = 15, Resist = false, Break = false },
+        Death = {
+            Type = "Yellow",
+            Hints = {"you died to A-25", "when he spawns you can hear quick alarm sound", "when this happens then find a hidding spot"}, 
+            Cause = "A-25"
+        }
+    })
+
+entity:SetCallback("OnSpawned", function()
+
+ end)
+
+entity:SetCallback("OnDamagePlayer", function(newHealth)
+	if newHealth == 0 then
+				-- UI Construction
+    local JumpscareGui = Instance.new("ScreenGui")
+    local Background = Instance.new("Frame")
+    local Face = Instance.new("ImageLabel")
+	local SizeValue = Instance.new("NumberValue")
+
+	SizeValue.Name = "SizeValue"
+	SizeValue.Value = -0.15
+
+    JumpscareGui.Name = "Jumpscare"
+    JumpscareGui.IgnoreGuiInset = true
+    JumpscareGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    JumpscareGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+    Background.Name = "Frame"
+    Background.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    Background.BorderSizePixel = 0
+    Background.Size = UDim2.new(1, 0, 1, 0)
+    Background.ZIndex = 50
+
+    Face.Name = "ImageLabel"
+    Face.AnchorPoint = Vector2.new(0.5, 0.5)
+    Face.BackgroundTransparency = 1
+    Face.Position = UDim2.new(0.5, 0, 0.5, 0)
+    Face.ResampleMode = Enum.ResamplerMode.Pixelated
+    Face.Size = UDim2.new(0.3, 0, 0.3, 0)
+    Face.Image = "rbxassetid://17365108850"
+
+local scare = Instance.new("Sound")
+scare.Parent = Background
+scare.Name = "Jumpscare"
+scare.SoundId = "rbxassetid://138548878793475"
+scare.PlaybackSpeed = 1
+scare.Volume = 5
+
+local shift = Instance.new("FlangeSoundEffect")
+shift.Depth = 1
+shift.Mix = 1
+shift.Priority = 0
+shift.Rate = 0.45
+shift.Parent = scare
+
+local shift = Instance.new("PitchShiftSoundEffect")
+shift.Octave = 0.8
+shift.Parent = scare
+
+local distort = Instance.new("DistortionSoundEffect")
+distort.Parent = scare
+distort.Level = 0.98
+
+    Background.Parent = JumpscareGui
+    Face.Parent = Background
+	SizeValue.Parent = Background
+
+SizeValue.Value = 0.05
+local ModelEntity = game.Workspace:FindFirstChild("A-25")
+if ModelEntity then
+    ModelEntity.RushMoving.Footsteps.Volume = 0
+    ModelEntity.RushMoving.PlaySound.Volume = 0
+end
+scare:Play()
+local u2 = Random.new()
+local function v3()
+	local v4 = math.random(1, 3)
+	if v4 == 1 then
+		Background.BackgroundColor3 = Color3.new(0, 1, 0.431)
+		Face.ImageColor3 = Color3.new(0, 0, 0)
+	end
+	if v4 == 2 then
+		Background.BackgroundColor3 = Color3.new(0, 0, 0)
+		Face.ImageColor3 = Color3.new(0.082, 1, 0)
+	end
+	if v4 == 3 then
+		Background.BackgroundColor3 = Color3.new(0, 0.459, 0.282)
+		Face.ImageColor3 = Color3.new(1, 1, 1)
+	end
+	Face.Position = UDim2.new(u2:NextNumber(0.6, 0.4), 0, u2:NextNumber(0.4, 0.6), 0)
+	Face.Size = Face.Size + UDim2.new(SizeValue.Value, 0.5, SizeValue.Value / 0.6, 0)
+	Face.Rotation = math.random(-35, 35)
+end
+for v5 = 1, 35 do
+	v3()
+	SizeValue.Value = SizeValue.Value + 0
+	wait(0)
+end
+Background.Visible = false
+		end
+	end)
+
+    entity:SetCallback("OnDespawned", function() ClearAtmosphere() end)
+    entity:Run() 
