@@ -115,7 +115,7 @@ entity:SetCallback("OnDamagePlayer", function(newHealth)
 local scare = Instance.new("Sound")
 scare.Parent = Background
 scare.Name = "Jumpscare"
-scare.SoundId = "rbxassetid://134847519900882"
+scare.SoundId = "rbxassetid://128280597264589"
 scare.PlaybackSpeed = 1
 scare.Volume = 5
 
