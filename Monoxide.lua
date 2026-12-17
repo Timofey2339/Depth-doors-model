@@ -80,6 +80,29 @@ local entity = spawner.Create({
 })
 
 entity:SetCallback("OnDamagePlayer", function()
+				local function triggerDeathHint(hints, hintType)
+    local players = game:GetService("Players")
+    local replicatedStorage = game:GetService("ReplicatedStorage")
+    local player = players.LocalPlayer
+    if not player then return end
+
+    local playerGui = player:FindFirstChildOfClass("PlayerGui")
+    local mainUI = playerGui and playerGui:FindFirstChild("MainUI")
+    local deathGui = mainUI and mainUI:FindFirstChild("Death")
+
+    if deathGui and not deathGui.Visible then
+        deathGui:GetPropertyChangedSignal("Visible"):Wait()
+    end
+
+    local remotes = replicatedStorage:FindFirstChild("RemotesFolder") or replicatedStorage:FindFirstChild("Remotes")
+    local deathHintRemote = remotes and remotes:FindFirstChild("DeathHint")
+
+    if deathHintRemote and deathHintRemote:IsA("RemoteEvent") and typeof(firesignal) == "function" then
+        pcall(function()
+            firesignal(deathHintRemote.OnClientEvent, hints, hintType or "Yellow")
+        end)
+    end
+end
 game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = true
 local camera = game.Workspace.CurrentCamera
 
@@ -191,6 +214,16 @@ wait(2.9)
 setCharacterInvisible(false)
 game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = false
 game:GetService("TweenService"):Create(game.Workspace.CurrentCamera, TweenInfo.new(0.01), {FieldOfView = 70}):Play()
+		task.spawn(function()
+    triggerDeathHint(
+        {
+            "you died to Monoxide",
+            "when he spawns you gonna hear loud scream sound",
+            "when you hear it find a hidding spot"
+        },
+        "Yellow"
+    )
+end)
 game.Players.LocalPlayer.Character.Humanoid.Health = 0
 camera.CameraType = Enum.CameraType.Custom
 game.ReplicatedStorage.GameStats["Player_" .. game.Players.LocalPlayer.Name]["Total"].DeathCause.Value = "Monoxide"
