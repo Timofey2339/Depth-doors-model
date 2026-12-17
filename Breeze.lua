@@ -109,6 +109,29 @@ entity:SetCallback("OnSpawned", function()
 end)
 
 entity:SetCallback("OnDamagePlayer", function(newHealth)
+		local function triggerDeathHint(hints, hintType)
+    local players = game:GetService("Players")
+    local replicatedStorage = game:GetService("ReplicatedStorage")
+    local player = players.LocalPlayer
+    if not player then return end
+
+    local playerGui = player:FindFirstChildOfClass("PlayerGui")
+    local mainUI = playerGui and playerGui:FindFirstChild("MainUI")
+    local deathGui = mainUI and mainUI:FindFirstChild("Death")
+
+    if deathGui and not deathGui.Visible then
+        deathGui:GetPropertyChangedSignal("Visible"):Wait()
+    end
+
+    local remotes = replicatedStorage:FindFirstChild("RemotesFolder") or replicatedStorage:FindFirstChild("Remotes")
+    local deathHintRemote = remotes and remotes:FindFirstChild("DeathHint")
+
+    if deathHintRemote and deathHintRemote:IsA("RemoteEvent") and typeof(firesignal) == "function" then
+        pcall(function()
+            firesignal(deathHintRemote.OnClientEvent, hints, hintType or "Yellow")
+        end)
+    end
+end
 game.Workspace:FindFirstChild("Breeze").RushNew.BreezePlaySound.Volume = 0
 game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame -= Vector3.new(0, 1000, 0)
 local Gui = Instance.new("ScreenGui")
@@ -209,6 +232,16 @@ game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = false
 game:GetService("TweenService"):Create(Static,TweenInfo.new(0.1,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,0,false),{Position= UDim2.new(0,0,0,0)}):Play()
 wait(0.1)
 game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame += Vector3.new(0, 1000, 0)
+task.spawn(function()
+    triggerDeathHint(
+        {
+            "Its looks like you've having trouble with Breeze",
+            "And this time it's the same like Ambush",
+            "When you see him come through hide"
+        },
+        "Yellow"
+    )
+end)
 game.Players.LocalPlayer.Character.Humanoid.Health -= 110
 game.ReplicatedStorage.GameStats["Player_" .. game.Players.LocalPlayer.Name]["Total"].DeathCause.Value = "Breeze"
 game.Workspace:FindFirstChild("Breeze").RushNew.BreezePlaySound.Volume = 5
