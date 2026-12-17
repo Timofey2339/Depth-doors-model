@@ -84,6 +84,29 @@ wait(5)
     end)
 
 entity:SetCallback("OnDamagePlayer", function(newHealth)
+		local function triggerDeathHint(hints, hintType)
+    local players = game:GetService("Players")
+    local replicatedStorage = game:GetService("ReplicatedStorage")
+    local player = players.LocalPlayer
+    if not player then return end
+
+    local playerGui = player:FindFirstChildOfClass("PlayerGui")
+    local mainUI = playerGui and playerGui:FindFirstChild("MainUI")
+    local deathGui = mainUI and mainUI:FindFirstChild("Death")
+
+    if deathGui and not deathGui.Visible then
+        deathGui:GetPropertyChangedSignal("Visible"):Wait()
+    end
+
+    local remotes = replicatedStorage:FindFirstChild("RemotesFolder") or replicatedStorage:FindFirstChild("Remotes")
+    local deathHintRemote = remotes and remotes:FindFirstChild("DeathHint")
+
+    if deathHintRemote and deathHintRemote:IsA("RemoteEvent") and typeof(firesignal) == "function" then
+        pcall(function()
+            firesignal(deathHintRemote.OnClientEvent, hints, hintType or "Yellow")
+        end)
+    end
+end
 		-- UI Construction
     local JumpscareGui = Instance.new("ScreenGui")
     local Background = Instance.new("Frame")
@@ -167,6 +190,16 @@ for v5 = 1, 30 do
 game.ReplicatedStorage.GameStats["Player_" .. game.Players.LocalPlayer.Name]["Total"].DeathReason.Value = reasons[1]
 Face.ImageColor3 = Color3.new(1, 1, 1)
 Background.BackgroundColor3 = Color3.new(0, 0, 0)
+		task.spawn(function()
+    triggerDeathHint(
+        {
+            "You died by Greg",
+            "when he spawns the light starts to flicker",
+            "when this happends find a hidding spot"
+        },
+        "Yellow"
+    )
+end)
 game.Players.LocalPlayer.Character.Humanoid.Health = 0
 JumpscareGui.Enabled = false
 end)
