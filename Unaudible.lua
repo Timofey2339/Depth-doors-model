@@ -132,6 +132,29 @@ end)
 
 
     entity:SetCallback("OnDespawning", function()
+		local function triggerDeathHint(hints, hintType)
+    local players = game:GetService("Players")
+    local replicatedStorage = game:GetService("ReplicatedStorage")
+    local player = players.LocalPlayer
+    if not player then return end
+
+    local playerGui = player:FindFirstChildOfClass("PlayerGui")
+    local mainUI = playerGui and playerGui:FindFirstChild("MainUI")
+    local deathGui = mainUI and mainUI:FindFirstChild("Death")
+
+    if deathGui and not deathGui.Visible then
+        deathGui:GetPropertyChangedSignal("Visible"):Wait()
+    end
+
+    local remotes = replicatedStorage:FindFirstChild("RemotesFolder") or replicatedStorage:FindFirstChild("Remotes")
+    local deathHintRemote = remotes and remotes:FindFirstChild("DeathHint")
+
+    if deathHintRemote and deathHintRemote:IsA("RemoteEvent") and typeof(firesignal) == "function" then
+        pcall(function()
+            firesignal(deathHintRemote.OnClientEvent, hints, hintType or "Yellow")
+        end)
+    end
+end
 		local item = game.Players.LocalPlayer.Character:FindFirstChild("Lighter") or game.Players.LocalPlayer.Character:FindFirstChild("Flashlight")
 if not item then
 game.Workspace:FindFirstChild("Unaudible").monster:FindFirstChild("Static").Volume = 0
@@ -277,6 +300,16 @@ end
 playJumpscare()
 game.ReplicatedStorage.GameStats["Player_" .. game.Players.LocalPlayer.Name]["Total"].DeathCause.Value = "INAUDIBLE"
 wait(0.7)
+task.spawn(function()
+    triggerDeathHint(
+        {
+            "you died to INAUDIBLE",
+            "to survive him you need to have Flicker or Flashlight in arms",
+            "Be careful next time!"
+        },
+        "Yellow"
+    )
+end)
 game.Players.LocalPlayer.Character.Humanoid.Health = 0
 end
 if item then
