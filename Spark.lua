@@ -123,7 +123,7 @@ entity:SetCallback("OnDamagePlayer", function(newHealth)
     Face.Position = UDim2.new(0.5, 0, 0.5, 0)
     Face.ResampleMode = Enum.ResamplerMode.Pixelated
     Face.Size = UDim2.new(0.25, 0, 0.3, 0)
-    Face.Image = "rbxassetid://89966657975652"
+    Face.Image = "rbxassetid://132172400401691"
 
 local scare = Instance.new("Sound")
 scare.Parent = Background
