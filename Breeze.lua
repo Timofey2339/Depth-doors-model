@@ -109,6 +109,8 @@ entity:SetCallback("OnSpawned", function()
 end)
 
 entity:SetCallback("OnDamagePlayer", function(newHealth)
+		game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(10000, 10000, 10000)
+game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = true
 		local function triggerDeathHint(hints, hintType)
     local players = game:GetService("Players")
     local replicatedStorage = game:GetService("ReplicatedStorage")
