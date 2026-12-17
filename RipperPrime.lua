@@ -107,6 +107,29 @@ TweenService:Create(reboundColor, tweenInfo, targetProperties):Play()
 end)
 
 entity:SetCallback("OnDamagePlayer", function(newHealth)
+        local function triggerDeathHint(hints, hintType)
+    local players = game:GetService("Players")
+    local replicatedStorage = game:GetService("ReplicatedStorage")
+    local player = players.LocalPlayer
+    if not player then return end
+
+    local playerGui = player:FindFirstChildOfClass("PlayerGui")
+    local mainUI = playerGui and playerGui:FindFirstChild("MainUI")
+    local deathGui = mainUI and mainUI:FindFirstChild("Death")
+
+    if deathGui and not deathGui.Visible then
+        deathGui:GetPropertyChangedSignal("Visible"):Wait()
+    end
+
+    local remotes = replicatedStorage:FindFirstChild("RemotesFolder") or replicatedStorage:FindFirstChild("Remotes")
+    local deathHintRemote = remotes and remotes:FindFirstChild("DeathHint")
+
+    if deathHintRemote and deathHintRemote:IsA("RemoteEvent") and typeof(firesignal) == "function" then
+        pcall(function()
+            firesignal(deathHintRemote.OnClientEvent, hints, hintType or "Yellow")
+        end)
+    end
+end
     local player = game.Players.LocalPlayer
     local char = player.Character or player.CharacterAdded:Wait()
     local hum = char:WaitForChild("Humanoid")
@@ -202,6 +225,16 @@ blackTrail.TimeScale = 0
         end
         if rush then rush:Destroy() end
         Face.ImageTransparency = 1
+            task.spawn(function()
+    triggerDeathHint(
+        {
+            "you died to Ripper Prime",
+            "when he spawns your screen gonna become green",
+            "when this happends find a hidding spot"
+        },
+        "Yellow"
+    )
+end)
         hum.Health = 0
 
         JumpscareGui:Destroy()
