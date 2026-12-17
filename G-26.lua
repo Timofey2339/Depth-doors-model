@@ -49,9 +49,6 @@ local entity = spawner.Create({
     })
 
 entity:SetCallback("OnSpawned", function()
-ModelEntity.RushNew.PlaySound.Volume = 0
-wait(6)
-ModelEntity.RushNew.PlaySound.Volume = 2
     local model = workspace:WaitForChild("G-26", 5)
     if not model then return end
 
@@ -60,45 +57,41 @@ ModelEntity.RushNew.PlaySound.Volume = 2
             local rush = model:FindFirstChild("RushNew")
             if not rush then break end
 
-            local att = rush:FindFirstChild("Attachment")
             local att2 = rush:FindFirstChild("Attachment2")
+            local att = rush:FindFirstChild("Attachment")
             local sound = rush:FindFirstChild("PlaySound")
 
-            if att2 then
-                if att2:FindFirstChild("Normal") then att2.Normal.Enabled = true end
-                if att2:FindFirstChild("Scream") then att2.Scream.Enabled = false end
+            if att2 and att2:FindFirstChild("Normal") and att2:FindFirstChild("Scream") then
+                att2.Normal.Enabled = true
+                att2.Scream.Enabled = false
             end
-
-            if att then
-                if att:FindFirstChild("Awesome") then att.Awesome.Enabled = true end
-                if att:FindFirstChild("ParticleEmitter") then att.ParticleEmitter.Enabled = false end
-                if att:FindFirstChild("Electricity") then att.Electricity.Enabled = false end
+            if att and att:FindFirstChild("Awesome") and att:FindFirstChild("ParticleEmitter") and att:FindFirstChild("Electricity") then
+                att.Awesome.Enabled = true
+                att.ParticleEmitter.Enabled = false
+                att.Electricity.Enabled = false
             end
-
             if sound then
                 sound.PlaybackSpeed = 2.7
             end
 
             task.wait(3)
-            if not model or not model.Parent then break end
+            if not (model and model.Parent) then break end
 
-            if att2 then
-                if att2:FindFirstChild("Normal") then att2.Normal.Enabled = false end
-                if att2:FindFirstChild("Scream") then att2.Scream.Enabled = true end
+            if att2 and att2:FindFirstChild("Normal") and att2:FindFirstChild("Scream") then
+                att2.Normal.Enabled = false
+                att2.Scream.Enabled = true
             end
-
-            if att then
-                if att:FindFirstChild("Awesome") then att.Awesome.Enabled = false end
-                if att:FindFirstChild("ParticleEmitter") then att.ParticleEmitter.Enabled = true end
-                if att:FindFirstChild("Electricity") then att.Electricity.Enabled = true end
+            if att and att:FindFirstChild("Awesome") and att:FindFirstChild("ParticleEmitter") and att:FindFirstChild("Electricity") then
+                att.Awesome.Enabled = false
+                att.ParticleEmitter.Enabled = true
+                att.Electricity.Enabled = true
             end
-
             if sound then
-                sound.PlaybackSpeed = 8.65
+                sound.PlaybackSpeed = 11.65
             end
 
             task.wait(0.3)
-            if not model or not model.Parent then break end
+            if not (model and model.Parent) then break end
 
             if att and att:FindFirstChild("ParticleEmitter") then
                 att.ParticleEmitter.Enabled = false
