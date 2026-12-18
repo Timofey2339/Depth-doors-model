@@ -246,7 +246,7 @@ entity:SetCallback("OnDespawning", function()
 wait(1.3)
 local sound2 = Instance.new("Sound")
 sound2.Name = "DespawnSound"
-sound2.SoundId = "rbxassetid://126631007956569"
+sound2.SoundId = "rbxassetid://1837829564"
 sound2.Volume = 7
 sound2.Parent = workspace
 
