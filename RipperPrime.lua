@@ -171,8 +171,8 @@ local face = rush.Attachment.Face
 local blackTrail = rush.Attachment.BlackTrail
 
 face.Texture = "rbxassetid://98647869064987"
-face.Size = NumberSequence.new(4.5)
-face.Squash = NumberSequence.new(0.5)
+face.Size = NumberSequence.new(6)
+face.Squash = NumberSequence.new(0.3)
 face.TimeScale = 0
 
 blackTrail.TimeScale = 0
