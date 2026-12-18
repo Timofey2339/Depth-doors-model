@@ -133,7 +133,7 @@ end
     Face.Position = UDim2.new(0.5, 0, 0.5, 0)
     Face.ResampleMode = Enum.ResamplerMode.Pixelated
     Face.Size = UDim2.new(0.1, 0, 0.13, 0)
-    Face.Image = "rbxassetid://11773569837"
+    Face.Image = "rbxassetid://10949341739"
 
 local scare = Instance.new("Sound")
 scare.Parent = Background
