@@ -182,5 +182,30 @@ JumpscareGui.Enabled = false
 		end
 	end)
 
+entity:SetCallback("OnStartMoving", function()
+wait(0.9)
+local lock = workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door"):FindFirstChild("Lock")
+wait(0.01)
+if lock then
+    workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("SpoopyDoor").Union.Transparency = 0
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Door.Break:Stop()
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Door.Open.PlaybackSpeed = 0.96
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Sign.Enabled = true
+end
+if not lock then
+local doorPart = workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)].SpoopyDoor.Union
+local clone = doorPart:Clone()
+clone.Parent = workspace
+clone.CanCollide = false
+clone.CFrame = doorPart.CFrame * CFrame.new(0, -3.7, -8) * CFrame.Angles(math.rad(-90), 0, 0)
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("SpoopyDoor").Union.Transparency = 1
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Door.Break:Play()
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Door.CanCollide = false
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("SpoopyDoor").Door.CanCollide = false
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Door.Open.PlaybackSpeed = 0
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Sign.Enabled = false
+end
+end)
+
     entity:SetCallback("OnDespawned", function() ClearAtmosphere() end)
     entity:Run()
