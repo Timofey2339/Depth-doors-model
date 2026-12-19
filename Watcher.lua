@@ -144,11 +144,6 @@ while task.wait(0.4) do
         if hum.Health > 0 then
             hum.Health -= 2
             
-            local playerStats = replicatedStorage:FindFirstChild("GameStats")
-            if playerStats and playerStats:FindFirstChild("Player_" .. player.Name) then
-                playerStats["Player_" .. player.Name]["Total"].DeathCause.Value = "Watcher"
-            end
-            
             sound:Play()
         end
     end
