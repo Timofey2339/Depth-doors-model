@@ -142,16 +142,6 @@ while task.wait(0.4) do
 
     if not isLooking and not isBlocked then
         if hum.Health > 0 then
-			task.spawn(function()
-    triggerDeathHint(
-        {
-            "you died to Watcher",
-            "If you don’t look at him he will hit you",
-            "so keep your eyes on him at all times"
-        },
-        "Yellow"
-    )
-end)
             hum.Health -= 2
             
             local playerStats = replicatedStorage:FindFirstChild("GameStats")
