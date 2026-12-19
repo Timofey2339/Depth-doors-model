@@ -1,207 +1,223 @@
--- SERVICES
 local Players = game:GetService("Players")
-local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
-local Lighting = game:GetService("Lighting")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
 
--- PLAYER
-local Player = Players.LocalPlayer
-local PlayerGui = Player:WaitForChild("PlayerGui")
+local Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
---------------------------------------------------
--- GUI ROOT
---------------------------------------------------
-local Gui = Instance.new("ScreenGui")
-Gui.Name = "SprintGui"
-Gui.Parent = PlayerGui
-Gui.ResetOnSpawn = false
-Gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+local WHITE = Color3.fromRGB(255, 255, 255)
+local BROWN = Color3.fromRGB(56, 46, 39)
+local BEIGE = Color3.fromRGB(213, 185, 158)
+local TRANSPARENT = 1
 
---------------------------------------------------
--- INFO TEXT
---------------------------------------------------
-local InfoText = Instance.new("TextLabel")
-InfoText.Parent = Gui
-InfoText.Text = "Hold Q to sprint or press the sprint button"
-InfoText.Size = UDim2.new(0.8,0,0.08,0)
-InfoText.Position = UDim2.new(0.1,0,0.2,0)
-InfoText.BackgroundTransparency = 1
-InfoText.TextColor3 = Color3.new(1,1,1)
-InfoText.TextStrokeColor3 = Color3.new(0,0,0)
-InfoText.TextStrokeTransparency = 0
-InfoText.TextScaled = true
-InfoText.Font = Enum.Font.SourceSansBold
+local function createGuiElement(className, properties)
+	local element = Instance.new(className)
+	for property, value in pairs(properties) do
+		element[property] = value
+	end
+	return element
+end
 
-task.delay(4,function()
-	InfoText.Visible = false
-end)
+local StaminaGui = createGuiElement("ScreenGui", {Name = "StaminaGui", Parent = Parent, Enabled = true, ZIndexBehavior = Enum.ZIndexBehavior.Sibling})
+local Sprint = createGuiElement("Frame", {Name = "Sprint", Parent = StaminaGui, AnchorPoint = Vector2.new(0, 1), BackgroundColor3 = WHITE, BackgroundTransparency = TRANSPARENT, Position = UDim2.new(0.93, 0, 0.5, 0), Size = UDim2.new(0.056, 0, 0.076, 0), SizeConstraint = Enum.SizeConstraint.RelativeYY, ZIndex = 1005})
+local ImageLabel = createGuiElement("ImageLabel", {Parent = Sprint, BackgroundColor3 = BEIGE, Size = UDim2.new(1, 0, 1, 0), SizeConstraint = Enum.SizeConstraint.RelativeYY, Visible = false})
+local Bar = createGuiElement("Frame", {Name = "Bar", Parent = Sprint, AnchorPoint = Vector2.new(0, 0.5), BackgroundColor3 = BROWN, BackgroundTransparency = 0.7, Position = UDim2.new(-3, 0, 6, 0), Size = UDim2.new(5, 0, 0.3, 0), ZIndex = 0})
+local Fill = createGuiElement("Frame", {Name = "Fill", Parent = Bar, AnchorPoint = Vector2.new(0, 0.5), BackgroundColor3 = BEIGE, Position = UDim2.new(0, 0, 0.5, 0), Size = UDim2.new(1, 0, 1, 0), ZIndex = 2})
 
---------------------------------------------------
--- EXHAUSTED TEXT
---------------------------------------------------
-local ExhaustText = Instance.new("TextLabel")
-ExhaustText.Parent = Gui
-ExhaustText.Text = "You're Exhausted"
-ExhaustText.Size = UDim2.new(0.6,0,0.08,0)
-ExhaustText.Position = UDim2.new(0.2,0,0.45,0)
-ExhaustText.BackgroundTransparency = 1
-ExhaustText.TextColor3 = Color3.new(1,1,1)
-ExhaustText.TextStrokeColor3 = Color3.new(0,0,0)
-ExhaustText.TextStrokeTransparency = 0
-ExhaustText.TextScaled = true
-ExhaustText.Font = Enum.Font.SourceSansBold
-ExhaustText.Visible = false
+local RunButton = createGuiElement("TextButton", {
+	Parent = StaminaGui,
+	Text = "Sprint",
+	Size = UDim2.new(0.1, 0, 0.1, 0),
+	Position = UDim2.new(0.9, 0, 0.5, 0),
+	BackgroundColor3 = BEIGE,
+	TextColor3 = BROWN,
+	Font = Enum.Font.SourceSans,
+	TextScaled = true,
+	Visible = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+})
+local RunButtonCorner = createGuiElement("UICorner", {CornerRadius = UDim.new(0.25, 0), Parent = RunButton})
 
---------------------------------------------------
--- FATIGUE OVERLAY
---------------------------------------------------
-local Fatigue = Instance.new("Frame")
-Fatigue.Parent = Gui
-Fatigue.Size = UDim2.new(1,0,1,0)
-Fatigue.BackgroundColor3 = Color3.new(0,0,0)
-Fatigue.BackgroundTransparency = 1
-Fatigue.ZIndex = 30
+local function updateButtonVisibility()
+	RunButton.Visible = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+end
 
---------------------------------------------------
--- BLUR
---------------------------------------------------
-local Blur = Instance.new("BlurEffect")
-Blur.Parent = Lighting
-Blur.Size = 0
+UserInputService:GetPropertyChangedSignal("TouchEnabled"):Connect(updateButtonVisibility)
+UserInputService:GetPropertyChangedSignal("KeyboardEnabled"):Connect(updateButtonVisibility)
 
---------------------------------------------------
--- SPRINT BUTTON (⬆ LEBIH KE ATAS LAGI)
---------------------------------------------------
-local SprintButton = Instance.new("TextButton")
-SprintButton.Parent = Gui
-SprintButton.Text = "SPRINT"
-SprintButton.Size = UDim2.new(0,90,0,90)
-SprintButton.AnchorPoint = Vector2.new(0.5,0.5)
-SprintButton.Position = UDim2.new(1,-20,0.24,0) -- 🔥 NAIK LAGI
-SprintButton.BackgroundColor3 = Color3.fromRGB(200,200,200)
-SprintButton.TextColor3 = Color3.new(1,1,1)
-SprintButton.TextStrokeColor3 = Color3.new(0,0,0)
-SprintButton.TextStrokeTransparency = 0
-SprintButton.TextScaled = true
-SprintButton.Font = Enum.Font.SourceSansBold
-
-local BtnStroke = Instance.new("UIStroke")
-BtnStroke.Parent = SprintButton
-BtnStroke.Color = Color3.new(0,0,0)
-BtnStroke.Thickness = 3
-
---------------------------------------------------
--- STAMINA BAR
---------------------------------------------------
-local Bar = Instance.new("Frame")
-Bar.Parent = Gui
-Bar.AnchorPoint = Vector2.new(0.5,1)
-Bar.Position = UDim2.new(0.8,0,0.94,0)
-Bar.Size = UDim2.new(0.07,0,0.02,0)
-Bar.BackgroundColor3 = Color3.new(0,0,0)
-Bar.Rotation = 180
-
-local BarStroke = Instance.new("UIStroke")
-BarStroke.Parent = Bar
-BarStroke.Color = Color3.new(0,0,0)
-BarStroke.Thickness = 2
-
-local Fill = Instance.new("Frame")
-Fill.Parent = Bar
-Fill.Size = UDim2.new(1,0,1,0)
-Fill.BackgroundColor3 = Color3.fromRGB(255, 215, 146)
-
---------------------------------------------------
--- CHARACTER
---------------------------------------------------
-local Char = Player.Character or Player.CharacterAdded:Wait()
+local Plr = Players.LocalPlayer
+local Char = Plr.Character or Plr.CharacterAdded:Wait()
 local Hum = Char:WaitForChild("Humanoid")
+local Camera = workspace.CurrentCamera
 
---------------------------------------------------
--- SETTINGS
---------------------------------------------------
-local NORMAL_SPEED = 15
-local SPRINT_SPEED = 22
-local EXHAUST_SPEED = 10
+local stamina, staminaMax = 100, 100
+local cooldown = false
+local isSprinting = false
+local holdingQ = false
+local sprintSession = 0
 
-local stamina = 100
-local maxStamina = 100
-local sprinting = false
-local canSprint = true
-
-Hum.WalkSpeed = NORMAL_SPEED
-
---------------------------------------------------
--- FUNCTIONS
---------------------------------------------------
-local function startSprint()
-	if stamina <= 0 or not canSprint then return end
-	sprinting = true
-	Hum.WalkSpeed = SPRINT_SPEED
+local function isMoving()
+	return Hum and Hum.Health > 0 and Hum.MoveDirection.Magnitude > 0.01
 end
 
-local function stopSprint()
-	sprinting = false
-	Hum.WalkSpeed = NORMAL_SPEED
+local ModuleScripts = {
+	MainGame = require(Plr.PlayerGui.MainUI.Initiator.Main_Game),
+}
+
+local nIdx; nIdx = hookmetamethod(game, "__newindex", newcclosure(function(t, k, v)
+	if k == "WalkSpeed" then
+		if ModuleScripts.MainGame.chase then
+			v = ModuleScripts.MainGame.crouching and 16 or 20
+		elseif ModuleScripts.MainGame.crouching then
+			v = 8
+		else
+			v = isSprinting and 20 or 15
+		end
+	end
+	return nIdx(t, k, v)
+end))
+
+local zerostamtween = TweenService:Create(ImageLabel, TweenInfo.new(12), {ImageTransparency = 0})
+local currentFov = 70
+local sprintFovActive = false
+local returnFovActive = false
+
+local function smoothStepFov(cam, goal, speed, dt)
+	local alpha = 1 - math.exp(-speed * dt)
+	currentFov = currentFov + (goal - currentFov) * alpha
+	if math.abs(goal - currentFov) < 0.02 then
+		currentFov = goal
+	end
+	cam.FieldOfView = currentFov
 end
 
-local function exhaust()
-	sprinting = false
-	canSprint = false
-	stamina = 0
-
-	Hum.WalkSpeed = EXHAUST_SPEED
-	ExhaustText.Visible = true
-
-	TweenService:Create(Blur, TweenInfo.new(0.3), {Size = 18}):Play()
-	TweenService:Create(Fatigue, TweenInfo.new(0.3), {BackgroundTransparency = 0.4}):Play()
-
-	task.delay(4,function()
-		TweenService:Create(Blur, TweenInfo.new(0.4), {Size = 0}):Play()
-		TweenService:Create(Fatigue, TweenInfo.new(0.4), {BackgroundTransparency = 1}):Play()
-		ExhaustText.Visible = false
-		Hum.WalkSpeed = NORMAL_SPEED
-		canSprint = true
+local function regenStamina(sessionId)
+	task.spawn(function()
+		while not isSprinting and not cooldown and sprintSession == sessionId and stamina < staminaMax do
+			stamina = math.min(stamina + 1, staminaMax)
+			Fill.Size = UDim2.new(1 * stamina / staminaMax, 1, 1, 0)
+			task.wait(0.14)
+		end
 	end)
 end
 
---------------------------------------------------
--- INPUT
---------------------------------------------------
-SprintButton.MouseButton1Click:Connect(function()
-	if sprinting then stopSprint() else startSprint() end
+local function stopSprint()
+	if not isSprinting then return end
+	sprintSession += 1
+	local sessionId = sprintSession
+	isSprinting = false
+	zerostamtween:Pause()
+	Hum:SetAttribute("SpeedBoost", 0)
+	Hum.WalkSpeed = 15
+	TweenService:Create(ImageLabel, TweenInfo.new(1), {ImageTransparency = 1}):Play()
+	regenStamina(sessionId)
+end
+
+local function startSprint()
+	if cooldown or isSprinting or not isMoving() then return end
+
+	sprintSession += 1
+	local sessionId = sprintSession
+	isSprinting = true
+	Hum:SetAttribute("SpeedBoost", 4)
+	zerostamtween:Play()
+
+	task.spawn(function()
+		while isSprinting and sprintSession == sessionId and isMoving() and stamina > 0 do
+			Hum.WalkSpeed = 20
+			stamina = math.max(stamina - 1, 0)
+			Fill.Size = UDim2.new(1 * stamina / staminaMax, 1, 1, 0)
+			task.wait(0.1)
+		end
+
+		if sprintSession ~= sessionId then return end
+
+		zerostamtween:Pause()
+		isSprinting = false
+		Hum:SetAttribute("SpeedBoost", 0)
+		Hum.WalkSpeed = 15
+		TweenService:Create(ImageLabel, TweenInfo.new(1), {ImageTransparency = 1}):Play()
+
+		if stamina == 0 then
+			ModuleScripts.MainGame.caption("You're Exhausted", true)
+			local noStaminaSound = Instance.new("Sound", workspace)
+			noStaminaSound.SoundId = "rbxassetid://199696655"
+			noStaminaSound.Volume = 0.8
+            noStaminaSound.TimePosition = 38
+			noStaminaSound.PlayOnRemove = true
+			noStaminaSound:Destroy()
+			cooldown = true
+			TweenService:Create(ImageLabel, TweenInfo.new(0.3), {ImageTransparency = 0}):Play()
+			wait(0.3)
+			TweenService:Create(ImageLabel, TweenInfo.new(10), {ImageTransparency = 1}):Play()
+			for i = 1, staminaMax, 1 do
+				if sprintSession ~= sessionId then return end
+				stamina = i
+				Fill.Size = UDim2.new(1 * stamina / staminaMax, 1, 1, 0)
+				task.wait(0.14)
+			end
+			cooldown = false
+		else
+			cooldown = false
+			regenStamina(sessionId)
+		end
+	end)
+end
+
+local function toggleSprint()
+	if cooldown then return end
+
+	if isSprinting then
+		stopSprint()
+	elseif isMoving() then
+		startSprint()
+	end
+end
+
+RunService:BindToRenderStep("SprintSmoothFov", Enum.RenderPriority.Camera.Value + 1, function(dt)
+	if holdingQ and not isSprinting and not cooldown and isMoving() then
+		startSprint()
+	end
+
+	local cam = workspace.CurrentCamera
+	if not cam then return end
+
+	if isSprinting then
+		sprintFovActive = true
+		returnFovActive = false
+		smoothStepFov(cam, 85, 12, dt)
+	else
+		if sprintFovActive then
+			sprintFovActive = false
+			returnFovActive = true
+		end
+		if returnFovActive then
+			smoothStepFov(cam, 70, 8, dt)
+			if math.abs(70 - currentFov) < 0.02 then
+				returnFovActive = false
+			end
+		end
+	end
 end)
 
-UserInputService.InputBegan:Connect(function(input,gpe)
-	if gpe then return end
+RunButton.MouseButton1Click:Connect(toggleSprint)
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed then return end
 	if input.KeyCode == Enum.KeyCode.Q then
-		SprintButton.Visible = false
+		holdingQ = true
 		startSprint()
 	end
 end)
 
-UserInputService.InputEnded:Connect(function(input)
+UserInputService.InputEnded:Connect(function(input, gameProcessed)
 	if input.KeyCode == Enum.KeyCode.Q then
+		holdingQ = false
 		stopSprint()
 	end
 end)
 
---------------------------------------------------
--- STAMINA LOOP
---------------------------------------------------
-task.spawn(function()
-	while true do
-		if sprinting then
-			stamina -= 1.11
-			if stamina <= 0 then
-				exhaust()
-			end
-		elseif stamina < maxStamina then
-			stamina += maxStamina / 110
-		end
-
-		stamina = math.clamp(stamina,0,maxStamina)
-		Fill.Size = UDim2.new(stamina/maxStamina,0,1,0)
-		task.wait(0.05)
-	end
-end)
+Hum:SetAttribute("SpeedBoost", 0)
+Hum.WalkSpeed = 15
+if Camera then
+	Camera.FieldOfView = 70
+end
