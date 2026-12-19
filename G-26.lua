@@ -49,6 +49,10 @@ local entity = spawner.Create({
     })
 
 entity:SetCallback("OnSpawned", function()
+    wait(0.1)
+    workspace:FindFirstChild("G-26").RushNew.CFrame = CFrame.new(100000, 100000, 100000)
+    wait(6.35)
+    workspace:FindFirstChild("G-26").RushNew.CFrame = workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Door.CFrame
     local model = workspace:WaitForChild("G-26", 5)
     if not model then return end
 
@@ -281,7 +285,6 @@ JumpscareGui:Destroy()
 end)
 
 entity:SetCallback("OnStartMoving", function()
-wait(1.45)
 local lock = workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door"):FindFirstChild("Lock")
 wait(0.01)
 if lock then
