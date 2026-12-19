@@ -199,7 +199,7 @@ local doorPart = workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData
 local clone = doorPart:Clone()
 clone.Parent = workspace
 clone.CanCollide = false
-clone.CFrame = doorPart.CFrame * CFrame.new(0, -4, 8) * CFrame.Angles(math.rad(90), 0, 0)
+clone.CFrame = doorPart.CFrame * CFrame.new(0, -3.7, 8) * CFrame.Angles(math.rad(90), 0, 0)
 workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("SpoopyDoor").Union.Transparency = 1
 workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Door.Break:Play()
 workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Door.CanCollide = false
