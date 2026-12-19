@@ -241,10 +241,8 @@ end)
         
     end
 end)
-end)
 
-    entity:SetCallback("OnDespawning", function()
-        entity:SetCallback("OnDespawning", function()
+entity:SetCallback("OnDespawning", function()
 wait(1.3)
 local sound2 = Instance.new("Sound")
 sound2.Name = "DespawnSound"
@@ -253,7 +251,7 @@ sound2.Volume = 7
 sound2.Parent = workspace
 
 sound2:Play()
-        game.Workspace:FindFirstChild("Ripper Prime"):Destroy()
+game.Workspace:FindFirstChild("Ripper Prime"):Destroy()
 local lock = workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door"):FindFirstChild("Lock")
 wait(0.01)
 if lock then
