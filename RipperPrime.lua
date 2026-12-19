@@ -241,8 +241,10 @@ end)
         
     end
 end)
+end)
 
-entity:SetCallback("OnDespawning", function()
+    entity:SetCallback("OnDespawning", function()
+        entity:SetCallback("OnDespawning", function()
 wait(1.3)
 local sound2 = Instance.new("Sound")
 sound2.Name = "DespawnSound"
@@ -251,6 +253,28 @@ sound2.Volume = 7
 sound2.Parent = workspace
 
 sound2:Play()
+        game.Workspace:FindFirstChild("Ripper Prime"):Destroy()
+local lock = workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door"):FindFirstChild("Lock")
+wait(0.01)
+if lock then
+    workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("SpoopyDoor").Union.Transparency = 0
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Door.Break:Stop()
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Door.Open.PlaybackSpeed = 0.96
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Sign.Enabled = true
+end
+if not lock then
+local doorPart = workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)].SpoopyDoor.Union
+local clone = doorPart:Clone()
+clone.Parent = workspace
+clone.CanCollide = false
+clone.CFrame = doorPart.CFrame * CFrame.new(0, -3.7, 8) * CFrame.Angles(math.rad(90), 0, 0)
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("SpoopyDoor").Union.Transparency = 1
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Door.Break:Play()
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Door.CanCollide = false
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("SpoopyDoor").Door.CanCollide = false
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Door.Open.PlaybackSpeed = 0
+workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Sign.Enabled = false
+end
 end)
 
 entity:SetCallback("OnDespawned", function()
