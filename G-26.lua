@@ -35,7 +35,7 @@ local entity = spawner.Create({
             Flicker = { Enabled = false, Duration = 0},
             Shatter = false, Repair = false
         },
-        Earthquake = { Enabled = true },
+        Earthquake = { Enabled = false },
         CameraShake = { Enabled = true, Range = 125, Values = {2, 6, 4, 1} },
         Movement = { Speed = 100, Delay = 6.5, Reversed = true },
         Rebounding = { Enabled = false, Type = "Ambush", Min = 2, Max = 2, Delay = 1 },
@@ -51,7 +51,7 @@ local entity = spawner.Create({
 entity:SetCallback("OnSpawned", function()
     wait(0.1)
     workspace:FindFirstChild("G-26").RushNew.CFrame = CFrame.new(100000, 100000, 100000)
-    wait(6.35)
+    wait(8)
     workspace:FindFirstChild("G-26").RushNew.CFrame = workspace.CurrentRooms[tostring(game.ReplicatedStorage.GameData.LatestRoom.Value)]:FindFirstChild("Door").Door.CFrame
     local model = workspace:WaitForChild("G-26", 5)
     if not model then return end
