@@ -169,7 +169,142 @@ local function spawnRebound()
 
     entity:SetCallback("OnDamagePlayer", function(newHealth)
         if newHealth == 0 then
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/Timofey2339/Depth-doors-model/refs/heads/main/Jumpscare/Rebound%20Jumpscare.lua"))()
+                local function triggerDeathHint(hints, hintType)
+    local players = game:GetService("Players")
+    local replicatedStorage = game:GetService("ReplicatedStorage")
+    local player = players.LocalPlayer
+    if not player then return end
+
+    local playerGui = player:FindFirstChildOfClass("PlayerGui")
+    local mainUI = playerGui and playerGui:FindFirstChild("MainUI")
+    local deathGui = mainUI and mainUI:FindFirstChild("Death")
+
+    if deathGui and not deathGui.Visible then
+        deathGui:GetPropertyChangedSignal("Visible"):Wait()
+    end
+
+    local remotes = replicatedStorage:FindFirstChild("RemotesFolder") or replicatedStorage:FindFirstChild("Remotes")
+    local deathHintRemote = remotes and remotes:FindFirstChild("DeathHint")
+
+    if deathHintRemote and deathHintRemote:IsA("RemoteEvent") and typeof(firesignal) == "function" then
+        pcall(function()
+            firesignal(deathHintRemote.OnClientEvent, hints, hintType or "Yellow")
+        end)
+    end
+end
+            local JumpscareGui = Instance.new("ScreenGui")
+local Background = Instance.new("Frame")
+local Face = Instance.new("ImageLabel")
+local SizeValue = Instance.new("NumberValue")
+
+SizeValue.Name = "SizeValue"
+SizeValue.Value = 0.3
+
+JumpscareGui.Name = "Jumpscare"
+JumpscareGui.IgnoreGuiInset = true
+JumpscareGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+JumpscareGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+Background.Name = "Frame"
+Background.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Background.BorderSizePixel = 0
+Background.Size = UDim2.new(1, 0, 1, 0)
+Background.ZIndex = 50
+Background.Parent = JumpscareGui
+
+Face.Name = "ImageLabel"
+Face.AnchorPoint = Vector2.new(0.5, 0.5)
+Face.BackgroundTransparency = 1
+Face.Position = UDim2.new(0.4, 0, 0.55, 0)
+Face.ResampleMode = Enum.ResamplerMode.Pixelated
+Face.Size = UDim2.new(SizeValue.Value, 0, SizeValue.Value, 0)
+Face.ImageTransparency = 0
+Face.Image = "rbxassetid://136737940723651"
+Face.ZIndex = 51
+Face.Parent = Background
+
+local scare = Instance.new("Sound")
+scare.Parent = Background
+scare.Name = "Jumpscare"
+scare.SoundId = "rbxassetid://109582246349306"
+scare.PlaybackSpeed = 1
+scare.Volume = 2
+
+local imageColor3r = {
+	Color3.fromRGB(160, 206, 255),
+	Color3.fromRGB(0, 123, 255),
+	Color3.fromRGB(0, 208, 255),
+	Color3.fromRGB(120, 174, 255),
+	Color3.fromRGB(255, 255, 255),
+	Color3.fromRGB(37, 84, 255),
+	Color3.fromRGB(133, 255, 237),
+}
+
+local basePosition = UDim2.new(0.4, 0, 0.55, 0)
+local duration = 3
+local startTime = os.clock()
+local lastSoundChange = 0
+
+scare:Play()
+game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Rotation = -190}):Play()
+game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Size = UDim2.new(0.5, 0, 0.2, 0)}):Play()
+game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Position = UDim2.new(0.4, 0, 0.8, 0)}):Play()
+Background.BackgroundColor3 = imageColor3r[math.random(1, #imageColor3r)]
+wait(0.1)
+Background.BackgroundColor3 = imageColor3r[math.random(1, #imageColor3r)]
+game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Rotation = 34}):Play()
+game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Size = UDim2.new(0.4, 0, 0.55, 0)}):Play()
+game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Position = UDim2.new(0.5, 0, 0.5, 0)}):Play()
+wait(0.1)
+Background.BackgroundColor3 = imageColor3r[math.random(1, #imageColor3r)]
+game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Rotation = -120}):Play()
+game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Size = UDim2.new(0.2, 0, 0.6, 0)}):Play()
+game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Position = UDim2.new(0.2, 0, 0.9, 0)}):Play()
+wait(0.1)
+Background.BackgroundColor3 = imageColor3r[math.random(1, #imageColor3r)]
+game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Rotation = 0}):Play()
+game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Size = UDim2.new(0.4, 0, 0.55, 0)}):Play()
+game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Position = UDim2.new(0.5, 0, 0.5, 0)}):Play()
+wait(0.1)
+while os.clock() - startTime < duration do
+	task.wait(0.01)
+    Background.BackgroundColor3 = imageColor3r[math.random(1, #imageColor3r)]
+	Face.Rotation = math.random(-360, 360)
+	Face.Position = basePosition + UDim2.new(0, math.random(-135, 135), 0, math.random(-135, 135))
+	Face.ImageColor3 = imageColor3r[math.random(1, #imageColor3r)]
+
+	local randomScaleX = math.random(25, 60) / 100
+	local randomScaleY = math.random(25, 60) / 100
+	Face.Size = UDim2.new(randomScaleX, 0, randomScaleY, 0)
+
+	if os.clock() - lastSoundChange >= 0.12 then
+		lastSoundChange = os.clock()
+		scare.PlaybackSpeed = math.random(80, 135) / 100
+       scare.TimePosition = math.random(6.6, 20) / 100
+	    scare:Play()
+	end
+end
+game:GetService("TweenService"):Create(Face, TweenInfo.new(1), {Rotation = 20}):Play()
+game:GetService("TweenService"):Create(Face, TweenInfo.new(1), {Size = UDim2.new(1.5, 0, 1.5, 0)}):Play()
+game:GetService("TweenService"):Create(Face, TweenInfo.new(1), {Position = UDim2.new(0.5, 0, 0.5, 0)}):Play()
+game:GetService("TweenService"):Create(Face, TweenInfo.new(1), {ImageColor3 = Color3.fromRGB(255, 0, 0)}):Play()
+task.wait(1)
+task.spawn(function()
+    triggerDeathHint(
+        {
+            "You died by Rebound",
+            "If your screen become blue",
+            "when you see that find a hidding spot"
+        },
+        "Yellow"
+    )
+end)
+wait(0.1)
+game.Players.LocalPlayer.Character.Humanoid.Health -= 115
+game:GetService("TweenService"):Create(Face, TweenInfo.new(1), {ImageTransparency = 1}):Play()
+game:GetService("TweenService"):Create(Background, TweenInfo.new(1), {BackgroundTransparency = 1}):Play()
+wait(2)
+JumpscareGui:Destroy()
         end
     end)
 
