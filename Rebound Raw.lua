@@ -130,7 +130,7 @@ local function spawnRebound()
         },
         Movement = { Speed = 135, Delay = 0.2, Reversed = true },
         Rebounding = { Enabled = false, Type = "Ambush", Min = 1, Max = 1, Delay = 1.0 },
-        Damage = { Enabled = true, Range = 40, Amount = 125 },
+        Damage = { Enabled = true, Range = 40, Amount = 0.1 },
         Crucifixion = { Enabled = true, Range = 40, Resist = false, Break = true },
         Death = {
             Type = "Curious",
@@ -168,7 +168,6 @@ local function spawnRebound()
     end)
 
     entity:SetCallback("OnDamagePlayer", function(newHealth)
-        if newHealth == 0 then
                 local function triggerDeathHint(hints, hintType)
     local players = game:GetService("Players")
     local replicatedStorage = game:GetService("ReplicatedStorage")
@@ -192,6 +191,8 @@ local function spawnRebound()
         end)
     end
 end
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame += Vector3.new(10000, 10000, 10000)
+game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = true
             local JumpscareGui = Instance.new("ScreenGui")
 local Background = Instance.new("Frame")
 local Face = Instance.new("ImageLabel")
@@ -293,20 +294,21 @@ task.spawn(function()
     triggerDeathHint(
         {
             "You died by Rebound",
-            "If your screen become blue",
+            "when he spawns your screen become blue",
             "when you see that find a hidding spot"
         },
         "Yellow"
     )
 end)
 wait(0.1)
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame -= Vector3.new(10000, 10000, 10000)
+game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = false
 game.Players.LocalPlayer.Character.Humanoid.Health -= 115
 game:GetService("TweenService"):Create(Face, TweenInfo.new(1), {ImageTransparency = 1}):Play()
 game:GetService("TweenService"):Create(Background, TweenInfo.new(1), {BackgroundTransparency = 1}):Play()
 wait(2)
 JumpscareGui:Destroy()
-        end
-    end)
+end)
 
     entity:Run()
 end
