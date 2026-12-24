@@ -264,14 +264,14 @@ game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Position = UDi
 wait(0.1)
 Background.BackgroundColor3 = imageColor3r[math.random(1, #imageColor3r)]
 game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Rotation = 0}):Play()
-game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Size = UDim2.new(0.4, 0, 0.55, 0)}):Play()
+game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Size = UDim2.new(0.5, 0, 0.5, 0)}):Play()
 game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Position = UDim2.new(0.5, 0, 0.5, 0)}):Play()
 wait(0.1)
 while os.clock() - startTime < duration do
 	task.wait(0.01)
     Background.BackgroundColor3 = imageColor3r[math.random(1, #imageColor3r)]
-	Face.Rotation = math.random(-360, 360)
-	Face.Position = basePosition + UDim2.new(0, math.random(-135, 135), 0, math.random(-135, 135))
+	Face.Rotation = math.random(-80, 80)
+	Face.Position = basePosition + UDim2.new(0, math.random(-200, 200), 0, math.random(-200, 200))
 	Face.ImageColor3 = imageColor3r[math.random(1, #imageColor3r)]
 
 	local randomScaleX = math.random(25, 60) / 100
@@ -285,6 +285,9 @@ while os.clock() - startTime < duration do
 	    scare:Play()
 	end
 end
+scare.PlaybackSpeed = 0.7
+scare.TimePosition = 0.05
+scare:Play()
 game:GetService("TweenService"):Create(Face, TweenInfo.new(1), {Rotation = 20}):Play()
 game:GetService("TweenService"):Create(Face, TweenInfo.new(1), {Size = UDim2.new(1.5, 0, 1.5, 0)}):Play()
 game:GetService("TweenService"):Create(Face, TweenInfo.new(1), {Position = UDim2.new(0.5, 0, 0.5, 0)}):Play()
