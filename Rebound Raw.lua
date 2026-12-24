@@ -268,10 +268,10 @@ game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Size = UDim2.n
 game:GetService("TweenService"):Create(Face, TweenInfo.new(0.1), {Position = UDim2.new(0.5, 0, 0.5, 0)}):Play()
 wait(0.1)
 while os.clock() - startTime < duration do
-	task.wait(0.01)
+	task.wait(0.025)
     Background.BackgroundColor3 = imageColor3r[math.random(1, #imageColor3r)]
-	Face.Rotation = math.random(-80, 80)
-	Face.Position = basePosition + UDim2.new(0, math.random(-200, 200), 0, math.random(-200, 200))
+	Face.Rotation = math.random(-360, 360)
+	Face.Position = basePosition + UDim2.new(0, math.random(-350, 350), 0, math.random(-350, 350))
 	Face.ImageColor3 = imageColor3r[math.random(1, #imageColor3r)]
 
 	local randomScaleX = math.random(25, 60) / 100
@@ -280,7 +280,7 @@ while os.clock() - startTime < duration do
 
 	if os.clock() - lastSoundChange >= 0.12 then
 		lastSoundChange = os.clock()
-		scare.PlaybackSpeed = math.random(80, 135) / 100
+		scare.PlaybackSpeed = math.random(50, 135) / 100
        scare.TimePosition = math.random(6.6, 20) / 100
 	    scare:Play()
 	end
