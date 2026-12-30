@@ -152,6 +152,7 @@ cameraConnection = game:GetService("RunService").RenderStepped:Connect(function(
         cameraConnection:Disconnect()
         game.Players.LocalPlayer.Character.Humanoid.Health = 0
         game.Workspace:FindFirstChild("Threat").Despawn:Stop()
+		game.ReplicatedStorage.GameStats["Player_" .. game.Players.LocalPlayer.Name]["Total"].DeathCause.Value = "Threat Remake"
         wait(0.1)
         game.Workspace:FindFirstChild("Threat"):Destroy()
         game.SoundService.AmbientReverb = Enum.ReverbType.NoReveb
