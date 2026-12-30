@@ -207,6 +207,10 @@ wait(0.01)
 end)
 
     entity:SetCallback("OnDespawned", function()
-
+local CameraShaker = require(game.ReplicatedStorage.CameraShaker)
+local camara = game.Workspace.CurrentCamera
+local camShake = CameraShaker.new(Enum.RenderPriority.Camera.Value, function(shakeCf) camara.CFrame = camara.CFrame * shakeCf end)
+camShake:Start() 
+camShake:ShakeOnce(10, 3, 0.1, 6, 2, 0.5) 
 	end)
     entity:Run()
