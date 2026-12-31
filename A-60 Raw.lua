@@ -133,10 +133,10 @@ entity:SetCallback("OnDamagePlayer", function(newHealth)
 local scare = Instance.new("Sound")
 scare.Parent = Background
 scare.Name = "Jumpscare"
-scare.SoundId = "rbxassetid://113366757765870"
+scare.SoundId = "rbxassetid://132951087921852"
 scare.PlaybackSpeed = 1
 scare.TimePosition = 0
-scare.Volume = 5
+scare.Volume = 7
 
 local shift = Instance.new("PitchShiftSoundEffect")
 shift.Octave = 1
@@ -144,7 +144,7 @@ shift.Parent = scare
 
 local distort = Instance.new("DistortionSoundEffect")
 distort.Parent = scare
-distort.Level = 0.3
+distort.Level = 0.75
 
     Background.Parent = JumpscareGui
     Face.Parent = Background
@@ -165,7 +165,7 @@ local images = {"rbxassetid://106315857531566",
 	"rbxassetid://82473404750784"
 }
 
-for v5 = 1, 30 do
+for v5 = 1, 15 do
 	local randint = math.random(1, 3)
 	if randint == 1 then
 		Background.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
