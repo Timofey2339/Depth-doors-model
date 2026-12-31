@@ -178,7 +178,7 @@ local function RunA90()
 		task.wait(0.75)
 
 		if plr.Character and plr.Character:FindFirstChild("Humanoid") then
-			plr.Character.Humanoid.Health = math.max(0, plr.Character.Humanoid.Health - 90)
+			plr.Character.Humanoid.Health = math.max(0, plr.Character.Humanoid.Health - 45)
 		end
 
 		task.wait(0.1)
