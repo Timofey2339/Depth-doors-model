@@ -77,7 +77,7 @@ entity:SetCallback("OnSpawned", function()
 	game.Workspace:FindFirstChild("Threat").RushNew.Footsteps:Stop()
 	local spawns = Instance.new("Sound")
 	spawns.Parent = game.Workspace
-	spawns.SoundId = "rbxassetid://112146548623599"
+	spawns.SoundId = "rbxassetid://3359047385"
 	spawns:Play()
 	local color = Instance.new("ColorCorrectionEffect")
 	color.Saturation = -0.1
